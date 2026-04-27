@@ -1,0 +1,58 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: crud_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: wordpress_crud
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD: wp_password
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - crud_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  wordpress:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: crud_wordpress
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: wp_password
+      WORDPRESS_DB_NAME: wordpress_crud
+    ports:
+      - "8080:80"
+    volumes:
+      - wp_data:/var/www/html
+    networks:
+      - crud_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: crud_frontend
+    depends_on:
+      - wordpress
+    ports:
+      - "3000:80"
+    networks:
+      - crud_network
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  crud_network:
+    driver: bridge

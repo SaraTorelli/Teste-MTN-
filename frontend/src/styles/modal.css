@@ -1,0 +1,225 @@
+/* =============================================
+   MODAIS: OVERLAY, BOX, EDITAR, DELETAR
+   ============================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  padding: 24px 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.modal-body {
+  padding: 24px 28px;
+}
+
+.modal-footer {
+  padding: 16px 28px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ---------- Alerta de delecao ---------- */
+.delete-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--danger-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.delete-warning i {
+  font-size: 20px;
+  color: var(--danger);
+  margin-top: 2px;
+}
+
+.delete-warning p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.delete-warning p strong {
+  color: var(--danger);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+  .modal-box {
+    margin: 10px;
+  }
+  .modal-body {
+    padding: 20px;
+  }
+  .modal-header, .modal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}/* =============================================
+   MODAIS: OVERLAY, BOX, EDITAR, DELETAR
+   ============================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  padding: 24px 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.modal-body {
+  padding: 24px 28px;
+}
+
+.modal-footer {
+  padding: 16px 28px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ---------- Alerta de delecao ---------- */
+.delete-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--danger-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.delete-warning i {
+  font-size: 20px;
+  color: var(--danger);
+  margin-top: 2px;
+}
+
+.delete-warning p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.delete-warning p strong {
+  color: var(--danger);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+  .modal-box {
+    margin: 10px;
+  }
+  .modal-body {
+    padding: 20px;
+  }
+  .modal-header, .modal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
